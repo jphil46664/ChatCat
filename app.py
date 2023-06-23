@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 import openai
 
-openai.api_key = 'your-api-key'
+openai.api_key = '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'
 
 app = Flask(__name__)
 
