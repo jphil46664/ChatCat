@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CatChat</title>
+</head>
+<body>
+    <h1>CatChat</h1>
+    <div id="chat">
+        <!-- Chat messages will be added here. -->
+    </div>
+
+    <form id="message-form">
+        <input type="text" id="message-input">
+        <button type="submit">Send</button>
+    </form>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+    $('#message-form').on('submit', function(e) {
+        e.preventDefault();
+
+        var message = $('#message-input').val();
+        $('#message-input').val('');
+
+        $('#chat').append('<div>You: ' + message + '</div>');
+
+        $.ajax({
+            url: 'http://localhost:5000/message',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ 'message': message, 'cat_name': 'Fluffy', 'cat_characteristics': 'lazy and playful' }),
+            success: function(response) {
+                $('#chat').append('<div>Fluffy: ' + response.message + '</div>');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
