@@ -1,7 +1,8 @@
+import os
 import openai
 
 # Set up the OpenAI API key for authentication.
-openai.api_key = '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'  # Replace 'your-api-key' with your actual OpenAI API key.
+openai.api_key = os.environ["OPENAI_API_KEY"]
 
 def get_user_input():
     """Function to take the user's input."""
